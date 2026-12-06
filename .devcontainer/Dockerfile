@@ -1,3 +1,4 @@
+FROM golang:1.27.4 AS go-toolchain
 
 FROM mcr.microsoft.com/devcontainers/base:debian
 
@@ -45,8 +46,13 @@ RUN curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm
 # Ansible in an isolated Python environment
 RUN pipx install ansible
 
+# Go is copied from the official image for the container's target architecture.
+COPY --from=go-toolchain /usr/local/go /usr/local/go
+ENV PATH="/usr/local/go/bin:${PATH}"
+
 USER vscode
 
 RUN mkdir -p \
     /home/vscode/.kube \
-    /home/vscode/.terraform.d/plugin-cache
+    /home/vscode/.terraform.d/plugin-cache \
+    && go version

@@ -1,16 +1,15 @@
-
 {
   "name": "Homelab DevOps",
   "build": {
     "dockerfile": "Dockerfile"
   },
-"features": {
-  "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-    "moby": false,
-    "installDockerBuildx": true,
-    "dockerDashComposeVersion": "latest"
-  }
-},
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false,
+      "installDockerBuildx": true,
+      "dockerDashComposeVersion": "latest"
+    }
+  },
   "remoteUser": "vscode",
   "mounts": [
     "source=homelab-kubeconfig,target=/home/vscode/.kube,type=volume",
@@ -21,10 +20,11 @@
     "TF_PLUGIN_CACHE_DIR": "/home/vscode/.terraform.d/plugin-cache"
   },
   "postCreateCommand": "ansible-galaxy collection install kubernetes.core",
-  "forwardPorts": [8081, 8082, 8083],
+  "forwardPorts": [8080, 8081, 8082, 8083],
   "customizations": {
     "vscode": {
       "extensions": [
+        "golang.go",
         "hashicorp.terraform",
         "redhat.ansible",
         "ms-kubernetes-tools.vscode-kubernetes-tools",
