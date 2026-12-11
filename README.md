@@ -5,6 +5,26 @@ The goal is to simulate edge devices using k3d. Keep everything lightweight, sec
 
 ![Main_idea](./images/main_idea.png)
 
+## Run the Python hello world agent
+
+The example in [`code/hello_agent.py`](code/hello_agent.py) uses Ollama's Python
+library to let your local `qwen3:4b` model call a greeting function. Keep your
+existing `ollama` container running with port `127.0.0.1:11434` published.
+
+From the repository root:
+
+```sh
+cd code
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python hello_agent.py
+```
+
+To greet someone by name, run `python hello_agent.py Nachiket`.
+See the [Python agent setup](code/README.md#python-agent-with-local-ollama)
+for server/model configuration and troubleshooting.
+
 ## Run the hello world API locally
 
 ### Using the dev container
