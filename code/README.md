@@ -1,5 +1,8 @@
 # Hello world examples
 
+For the Python UAV telemetry sender and k3s pod setup, see the
+[UAV simulator guide](README-uav-simulator.md).
+
 ## Python agent with local Ollama
 
 Requires Python 3.10 or newer and a running Ollama server. The example uses
@@ -130,4 +133,4 @@ Run the tests from `code/`:
 go test ./...
 ```
 
-The three `*-agent-summary.md` files record the requirements, testing, and coding agents' work. The agreed API contract is in `communication/requirements.md`.
+The agreed behavior is in [the requirements](communication/requirements.md), decisions and task status are in [the workflow record](communication/workflow.md), and verification evidence is in [the test report](test-report.md).

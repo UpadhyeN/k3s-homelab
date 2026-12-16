@@ -5,6 +5,10 @@ The goal is to simulate edge devices using k3d. Keep everything lightweight, sec
 
 ![Main_idea](./images/main_idea.png)
 
+## Agent development workflow
+
+See [the agent workflow guide](agents/README.md) for the coordinator, specialist roles, handoff rules, and an example task request.
+
 ## Run the Python hello world agent
 
 The example in [`code/hello_agent.py`](code/hello_agent.py) uses Ollama's Python
@@ -66,4 +70,4 @@ Run the tests from `code/`:
 go test ./...
 ```
 
-See [the API README](code/README.md) for the full endpoint behavior and [the handoff](code/HANDOFF.md) for the implementation and agent summaries.
+See [the API README](code/README.md) for the full endpoint behavior, [the workflow record](code/communication/workflow.md) for decisions and task status, and [the test report](code/test-report.md) for verification evidence.

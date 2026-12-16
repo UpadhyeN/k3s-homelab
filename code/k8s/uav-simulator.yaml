@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uav-simulator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: uav-simulator
+  template:
+    metadata:
+      labels:
+        app: uav-simulator
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: uav-simulator
+          image: uav-simulator:local
+          imagePullPolicy: IfNotPresent
+          env:
+            # Loopback is INSIDE the pod. Set a reachable receiver before use.
+            - name: MAVLINK_ENDPOINT
+              value: udpout:127.0.0.1:14550
+            - name: MAVLINK_SYSTEM_ID
+              value: "1"
+            - name: MAVLINK_COMPONENT_ID
+              value: "1"
+            - name: SIM_RATE_HZ
+              value: "1"
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
