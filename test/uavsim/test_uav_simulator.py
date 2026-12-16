@@ -13,11 +13,13 @@ import time
 import unittest
 from unittest.mock import Mock, patch
 
+ROOT = Path(__file__).resolve().parents[2] / "code" / "uavsim"
+sys.path.insert(0, str(ROOT))
+
 from pymavlink import mavutil
 import uav_simulator as sim
 
 
-ROOT = Path(__file__).resolve().parent
 SETTINGS = ("MAVLINK_ENDPOINT", "MAVLINK_SYSTEM_ID", "MAVLINK_COMPONENT_ID", "SIM_RATE_HZ")
 
 

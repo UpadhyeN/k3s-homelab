@@ -21,6 +21,13 @@ The host must support starting specialists and collecting their results. These f
 
 The existing `testing-agnet.md` spelling is retained so existing references continue to work.
 
+For this repository, application source belongs in `code/` and tests belong in
+the sibling `test/` folder. Mirror source subfolders; use `test_<module>.py` for
+Python. Run Python unittest discovery from the repository root as documented
+in the application READMEs.
+For example, the simulator source is `code/uavsim/uav_simulator.py` and its tests
+are `test/uavsim/test_uav_simulator.py`.
+
 ## Execution sequence
 
 Requirements accepted → tests accepted → implementation → independent QA → completion.

@@ -15,7 +15,7 @@ Use Python 3.12 or newer. From the repository root:
 python3 -m venv /tmp/uav-simulator-venv
 . /tmp/uav-simulator-venv/bin/activate
 python -m pip install -r code/requirements-uav.txt
-python code/uav_simulator.py
+python code/uavsim/uav_simulator.py
 ```
 
 In another terminal, use the same environment and start this receiver (starting
@@ -56,7 +56,7 @@ interface. For example:
 
 ```sh
 MAVLINK_ENDPOINT=udpout:127.0.0.1:14551 MAVLINK_SYSTEM_ID=2 SIM_RATE_HZ=5 \
-  python code/uav_simulator.py
+  python code/uavsim/uav_simulator.py
 ```
 
 ## Run as a pod in the repository's k3d/k3s cluster
@@ -107,14 +107,15 @@ kubectl --context k3d-dev -n default delete -f code/k8s/uav-simulator.yaml
 
 ## Verify
 
-With the UAV environment activated, from `code/`:
+The implementation is `code/uavsim/uav_simulator.py`; its tests are in the sibling
+`test/uavsim/test_uav_simulator.py`. With the UAV environment activated, run from
+the repository root:
 
 ```sh
-python -m unittest -v test_uav_simulator
+python -m unittest discover -s test -p 'test_*.py' -v
 ```
 
 Tests cover configuration, trajectory/units, encoded MAVLink messages and real
-UDP subprocess startup, source IDs, movement and SIGINT/SIGTERM shutdown. The
-test report records independent QA and packaging review. Image build and pod
-execution require their respective local tools and runtime; local Python tests
+UDP subprocess startup, source IDs, movement and SIGINT/SIGTERM shutdown.
+Image build and pod execution require their respective local tools and runtime; local Python tests
 alone do not establish that an image builds or that a cluster rollout succeeds.
