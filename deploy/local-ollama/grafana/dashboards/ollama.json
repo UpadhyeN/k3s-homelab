@@ -1,0 +1,64 @@
+{
+  "uid": "local-ollama",
+  "title": "Local Ollama",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Tokens per second",
+      "description": "Native output token count divided by generation time for the most recent completed request. The five-minute average is weighted by generation time.",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "ollama-prometheus" },
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 10 },
+      "fieldConfig": { "defaults": { "unit": "suffix: tok/s", "min": 0, "decimals": 2, "custom": { "showPoints": "auto", "lineInterpolation": "stepAfter" } }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "ollama_last_tokens_per_second", "legendFormat": "{{model}} latest" },
+        { "refId": "B", "expr": "rate(ollama_generated_tokens_total[5m]) / (rate(ollama_generation_duration_seconds_total[5m]) > 0)", "legendFormat": "{{model}} 5m average" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 2,
+      "title": "Ollama response latency",
+      "description": "Ollama's native total_duration for the latest completed request, including model loading and prompt evaluation.",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "ollama-prometheus" },
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 10 },
+      "fieldConfig": { "defaults": { "unit": "s", "min": 0, "decimals": 2, "custom": { "lineInterpolation": "stepAfter" } }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "ollama_last_response_latency_seconds", "legendFormat": "{{model}}" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 3,
+      "title": "Generated tokens per request",
+      "description": "Number of generated tokens reported by Ollama, including reasoning tokens.",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "ollama-prometheus" },
+      "gridPos": { "x": 0, "y": 10, "w": 12, "h": 10 },
+      "fieldConfig": { "defaults": { "unit": "short", "min": 0, "decimals": 0, "custom": { "lineInterpolation": "stepAfter" } }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "ollama_last_generated_tokens", "legendFormat": "{{model}}" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 4,
+      "title": "Request count",
+      "description": "Cumulative completed inference requests grouped by outcome since the metrics proxy started.",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "ollama-prometheus" },
+      "gridPos": { "x": 12, "y": 10, "w": 12, "h": 10 },
+      "fieldConfig": { "defaults": { "unit": "short", "min": 0, "decimals": 0, "custom": { "lineInterpolation": "stepAfter" } }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "ollama_requests_total", "legendFormat": "{{model}} {{status}}" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull"] } }
+    }
+  ]
+}

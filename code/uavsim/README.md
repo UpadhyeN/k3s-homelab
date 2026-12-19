@@ -14,7 +14,7 @@ Use Python 3.12 or newer. From the repository root:
 ```sh
 python3 -m venv /tmp/uav-simulator-venv
 . /tmp/uav-simulator-venv/bin/activate
-python -m pip install -r code/requirements-uav.txt
+python -m pip install -r code/uavsim/requirements.txt
 python code/uavsim/uav_simulator.py
 ```
 
@@ -64,7 +64,7 @@ MAVLINK_ENDPOINT=udpout:127.0.0.1:14551 MAVLINK_SYSTEM_ID=2 SIM_RATE_HZ=5 \
 **The manifest's default `127.0.0.1` is inside the pod. Only a receiver in the
 same pod can observe that destination.** The default pod can run without a
 receiver, but its packets are discarded. Before deploying for useful telemetry,
-edit `MAVLINK_ENDPOINT` in `code/k8s/uav-simulator.yaml` to reach your receiver:
+edit `MAVLINK_ENDPOINT` in `deploy/k8s/uav-simulator.yaml` to reach your receiver:
 
 - For an existing in-cluster UDP receiver Service, an example is
   `udpout:mavlink-receiver.default.svc.cluster.local:14550`. You must supply that
@@ -81,9 +81,9 @@ commands from the repository root. They build/import an image and deploy it
 only when you choose to execute them:
 
 ```sh
-docker build -f code/Dockerfile.uav-simulator -t uav-simulator:local code/
+docker build -t uav-simulator:local code/uavsim/
 k3d image import uav-simulator:local -c dev
-kubectl --context k3d-dev -n default apply -f code/k8s/uav-simulator.yaml
+kubectl --context k3d-dev -n default apply -f deploy/k8s/uav-simulator.yaml
 kubectl --context k3d-dev -n default rollout status deployment/uav-simulator --timeout=60s
 kubectl --context k3d-dev -n default get pods -l app=uav-simulator
 kubectl --context k3d-dev -n default logs deployment/uav-simulator
@@ -102,7 +102,7 @@ UDP socket and needs no inbound Kubernetes Service.
 Remove only the simulator when finished:
 
 ```sh
-kubectl --context k3d-dev -n default delete -f code/k8s/uav-simulator.yaml
+kubectl --context k3d-dev -n default delete -f deploy/k8s/uav-simulator.yaml
 ```
 
 ## Verify

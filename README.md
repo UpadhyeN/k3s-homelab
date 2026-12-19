@@ -9,31 +9,19 @@ The goal is to simulate edge devices using k3d. Keep everything lightweight, sec
 
 See [the agent workflow guide](agents/README.md) for the coordinator, specialist roles, handoff rules, and an example task request.
 
-## Run the Python hello world agent
+## Repository structure
 
-The example in [`code/hello_agent.py`](code/hello_agent.py) uses Ollama's Python
-library to let your local `qwen3:4b` model call a greeting function. Keep your
-existing `ollama` container running with port `127.0.0.1:11434` published.
+- `code/` contains application source, dependencies, Dockerfiles and application documentation.
+- `test/` mirrors the application directories for tests.
+- `deploy/terraform/` provisions the local k3d clusters.
+- `deploy/ansible/` contains infrastructure configuration.
+- `deploy/k8s/` contains Kubernetes workload manifests.
+- `deploy/local-ollama/` contains the Docker Compose stack and its runtime configuration.
 
-From the repository root:
+## Applications
 
-```sh
-cd code
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python hello_agent.py
-```
-
-To greet someone by name, run `python hello_agent.py Nachiket`.
-See the [Python agent setup](code/README.md#python-agent-with-local-ollama)
-for server/model configuration and troubleshooting.
-
-## UAV telemetry simulator
-
-The Python simulator sends MAVLink heartbeat and simulated moving-position
-telemetry over UDP. See [the UAV simulator guide](code/README-uav-simulator.md)
-for local setup, receiver configuration, and k3s deployment instructions.
+- [UAV telemetry simulator](code/uavsim/README.md) sends MAVLink heartbeat and simulated moving-position telemetry over UDP. The guide covers local setup, receiver configuration and k3s deployment.
+- [Ollama monitor](code/ollama_monitor/README.md) forwards inference requests and provides metrics and historical measurements. See the [local Ollama stack](deploy/local-ollama/README.md) for running the services and dashboards.
 
 ## Tests
 

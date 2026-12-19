@@ -2,8 +2,8 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-COPY requirements-uav.txt ./
-RUN python -m pip install --no-cache-dir -r requirements-uav.txt
-COPY uavsim/uav_simulator.py ./
+COPY requirements.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY uav_simulator.py ./
 USER 10001:10001
 ENTRYPOINT ["python", "uav_simulator.py"]
