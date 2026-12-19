@@ -1,3 +1,9 @@
 **/.venv/
 **/__pycache__/
 *.py[cod]
+
+# Local configuration and Terraform-generated files
+.env
+**/.terraform/
+*.tfstate
+*.tfstate.*

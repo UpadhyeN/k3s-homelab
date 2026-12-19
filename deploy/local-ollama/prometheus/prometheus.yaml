@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+
+scrape_configs:
+  - job_name: ollama-monitor
+    static_configs:
+      - targets: ["monitor:8080"]
+  - job_name: litellm
+    static_configs:
+      - targets: ["litellm:4001"]

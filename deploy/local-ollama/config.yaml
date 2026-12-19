@@ -1,0 +1,12 @@
+model_list:
+  - model_name: local-llm
+    litellm_params:
+      model: ollama_chat/qwen3:4b
+      api_base: http://monitor:8080
+
+litellm_settings:
+  callbacks:
+    - prometheus
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
