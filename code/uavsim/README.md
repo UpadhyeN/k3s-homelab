@@ -67,7 +67,7 @@ receiver, but its packets are discarded. Before deploying for useful telemetry,
 edit `MAVLINK_ENDPOINT` in `deploy/k8s/uav-sim-deploy.yaml` to reach your receiver:
 
 - For an existing in-cluster UDP receiver Service, an example is
-  `udpout:mavlink-receiver.default.svc.cluster.local:14550`. You must supply that
+  `udpout:mavlink-receiver.ops-center.svc.cluster.local:14550`. You must supply that
   receiver and a UDP Service targeting its listening port; no such receiver is
   created by this manifest. The receiver must bind to its pod interface or
   `0.0.0.0`, rather than only loopback.
@@ -80,10 +80,11 @@ that cluster already running, run these commands from the repository root to
 deploy the published Docker Hub image:
 
 ```sh
-kubectl --context k3d-dev -n default apply -f deploy/k8s/uav-sim-deploy.yaml
-kubectl --context k3d-dev -n default rollout status deployment/uav-simulator --timeout=60s
-kubectl --context k3d-dev -n default get pods -l app=uav-simulator
-kubectl --context k3d-dev -n default logs deployment/uav-simulator
+kubectl --context k3d-dev apply -f deploy/k8s/namespaces.yaml
+kubectl --context k3d-dev -n edge apply -f deploy/k8s/uav-sim-deploy.yaml
+kubectl --context k3d-dev -n edge rollout status deployment/uav-simulator --timeout=60s
+kubectl --context k3d-dev -n edge get pods -l app=uav-simulator
+kubectl --context k3d-dev -n edge logs deployment/uav-simulator
 ```
 
 The single replica runs as UID/GID 10001, without cluster credentials, host
@@ -99,7 +100,7 @@ UDP socket and needs no inbound Kubernetes Service.
 Remove only the simulator when finished:
 
 ```sh
-kubectl --context k3d-dev -n default delete -f deploy/k8s/uav-sim-deploy.yaml
+kubectl --context k3d-dev -n edge delete -f deploy/k8s/uav-sim-deploy.yaml
 ```
 
 ## Verify
