@@ -22,8 +22,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: uav-simulator
-          image: uav-simulator:local
-          imagePullPolicy: IfNotPresent
+          image: megladonen/uav-simulator:v1
+          imagePullPolicy: Always
           env:
             # Loopback is INSIDE the pod. Set a reachable receiver before use.
             - name: MAVLINK_ENDPOINT

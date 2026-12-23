@@ -64,7 +64,7 @@ MAVLINK_ENDPOINT=udpout:127.0.0.1:14551 MAVLINK_SYSTEM_ID=2 SIM_RATE_HZ=5 \
 **The manifest's default `127.0.0.1` is inside the pod. Only a receiver in the
 same pod can observe that destination.** The default pod can run without a
 receiver, but its packets are discarded. Before deploying for useful telemetry,
-edit `MAVLINK_ENDPOINT` in `deploy/k8s/uav-simulator.yaml` to reach your receiver:
+edit `MAVLINK_ENDPOINT` in `deploy/k8s/uav-sim-deploy.yaml` to reach your receiver:
 
 - For an existing in-cluster UDP receiver Service, an example is
   `udpout:mavlink-receiver.default.svc.cluster.local:14550`. You must supply that
@@ -76,24 +76,21 @@ edit `MAVLINK_ENDPOINT` in `deploy/k8s/uav-simulator.yaml` to reach your receive
   setup; host loopback is not the pod's loopback.
 
 The repository Terraform defaults to cluster `dev` and context `k3d-dev`. With
-that cluster already running and Docker, k3d and kubectl installed, run these
-commands from the repository root. They build/import an image and deploy it
-only when you choose to execute them:
+that cluster already running, run these commands from the repository root to
+deploy the published Docker Hub image:
 
 ```sh
-docker build -t uav-simulator:local code/uavsim/
-k3d image import uav-simulator:local -c dev
-kubectl --context k3d-dev -n default apply -f deploy/k8s/uav-simulator.yaml
+kubectl --context k3d-dev -n default apply -f deploy/k8s/uav-sim-deploy.yaml
 kubectl --context k3d-dev -n default rollout status deployment/uav-simulator --timeout=60s
 kubectl --context k3d-dev -n default get pods -l app=uav-simulator
 kubectl --context k3d-dev -n default logs deployment/uav-simulator
 ```
 
 The single replica runs as UID/GID 10001, without cluster credentials, host
-mounts or privileges, with CPU/memory limits. `IfNotPresent` uses the image
-imported into k3d; rebuild and reimport your image after source changes, then
-restart the Deployment to run the updated image. Startup logs confirm the
-sender configuration, not receiver delivery or end-to-end health.
+mounts or privileges, with CPU/memory limits. `Always` checks Docker Hub for
+`megladonen/uav-simulator:v1` whenever the container starts. After publishing
+an updated image with the same tag, restart the Deployment to run it. Startup
+logs show the sender configuration. Use a MAVLink receiver to verify telemetry.
 
 The existing port 8081 mapping is for HTTP and does not expose MAVLink UDP.
 `kubectl port-forward` does not forward UDP. This sender opens an outbound
@@ -102,7 +99,7 @@ UDP socket and needs no inbound Kubernetes Service.
 Remove only the simulator when finished:
 
 ```sh
-kubectl --context k3d-dev -n default delete -f deploy/k8s/uav-simulator.yaml
+kubectl --context k3d-dev -n default delete -f deploy/k8s/uav-sim-deploy.yaml
 ```
 
 ## Verify
